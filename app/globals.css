@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   LOOKI INTELLIGENCE WALL — Design Token System
+   Style: Dark Navy Control Room / Premium Intelligence Wall
+   Optimized for 1920×1080 TV display
+   ═══════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Surface hierarchy ── */
+  --color-bg:          #060a12;
+  --color-panel:       #0a0f1a;
+  --color-surface:     #0e1424;
+  --color-surface-alt: #111a2e;
+  --color-card:        rgba(12, 18, 34, 0.65);
+
+  /* ── Borders & dividers ── */
+  --color-border:      rgba(56, 139, 203, 0.07);
+  --color-divider:     rgba(56, 139, 203, 0.05);
+
+  /* ── Text hierarchy ── */
+  --color-text-primary:   rgba(220, 230, 245, 0.92);
+  --color-text-secondary: rgba(160, 178, 210, 0.55);
+  --color-text-muted:     rgba(120, 145, 180, 0.30);
+
+  /* ── Accent ── */
+  --color-accent:      #3b82c8;
+  --color-accent-glow: rgba(56, 139, 203, 0.12);
+
+  /* ── Status ── */
+  --color-positive:    #34d399;
+  --color-neutral-tone:#7a8ba0;
+  --color-negative:    #f0803c;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%; width: 100%; overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════
+   MAIN FRAME
+   ══════════════════════════════════════ */
+
+.wall-frame {
+  background: linear-gradient(180deg, var(--color-panel) 0%, #080d18 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow:
+    0 0 80px rgba(15, 50, 100, 0.06),
+    inset 0 1px 0 rgba(100, 160, 220, 0.03);
+}
+
+/* ── Panel / card ── */
+.wall-panel {
+  background: linear-gradient(170deg, rgba(14, 20, 36, 0.75) 0%, rgba(10, 15, 26, 0.9) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.wall-card {
+  background: var(--color-card);
+  border: 1px solid rgba(56, 139, 203, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Divider ── */
+.wall-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(56, 139, 203, 0.08) 20%,
+    rgba(56, 139, 203, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* ── Severity badges ── */
+.badge-severity {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1.6;
+}
+.badge-p0 {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef6060;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+.badge-p1 {
+  background: rgba(240, 128, 60, 0.10);
+  color: #e89050;
+  border: 1px solid rgba(240, 128, 60, 0.12);
+}
+.badge-p2 {
+  background: rgba(200, 180, 80, 0.08);
+  color: #c0a848;
+  border: 1px solid rgba(200, 180, 80, 0.10);
+}
+
+.badge-platform {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(56, 139, 203, 0.06);
+  color: rgba(140, 180, 220, 0.5);
+  border: 1px solid rgba(56, 139, 203, 0.08);
+}
+
+/* ── Status badge ── */
+.badge-status {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+.badge-live {
+  background: rgba(52, 211, 153, 0.08);
+  color: rgba(52, 211, 153, 0.6);
+  border: 1px solid rgba(52, 211, 153, 0.1);
+}
+.badge-sample {
+  background: rgba(200, 160, 60, 0.07);
+  color: rgba(200, 160, 60, 0.5);
+  border: 1px solid rgba(200, 160, 60, 0.08);
+}
+
+/* ── Sentiment badge ── */
+.badge-sentiment {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.badge-positive {
+  background: rgba(52, 211, 153, 0.08);
+  color: rgba(52, 211, 153, 0.7);
+  border: 1px solid rgba(52, 211, 153, 0.1);
+}
+.badge-neutral {
+  background: rgba(122, 139, 160, 0.08);
+  color: rgba(122, 139, 160, 0.6);
+  border: 1px solid rgba(122, 139, 160, 0.1);
+}
+.badge-negative {
+  background: rgba(240, 128, 60, 0.10);
+  color: rgba(240, 128, 60, 0.7);
+  border: 1px solid rgba(240, 128, 60, 0.12);
+}
+
+/* ── Ticker ── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.33%); }
+}
+.ticker-scroll { animation: ticker 90s linear infinite; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 0; }
+
+/* ── Glow effects ── */
+.glow-dot {
+  box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+}

@@ -1,0 +1,24 @@
+# ─── Secrets & credentials ───
+.env.local
+.env.*.local
+.server_secrets
+
+# ─── Browser login profiles (cookies, sessions, tokens) ───
+data/browser/
+
+# ─── Build artifacts ───
+.next/
+out/
+node_modules/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# ─── Cache & runtime data ───
+data/cache/
+
+# ─── OS junk ───
+.DS_Store
+Thumbs.db
+
+# ─── Docker ───
+.dockerignore

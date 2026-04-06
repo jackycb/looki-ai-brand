@@ -1,0 +1,80 @@
+# ─── Looki Intelligence Wall — Docker Compose ───
+#
+# 使用方法:
+#   1. 复制 .env.example 为 .env 并填入真实配置
+#   2. 先在本地用 CHROME_HEADLESS=false 人工登录各平台
+#   3. docker compose up -d
+#   4. 访问 http://your-server-ip:3000
+#
+# ChromeDriver 需要在宿主机运行:
+#   chromedriver --port=9515 --allowed-ips=
+#
+# 定时抓取由 Node.js 内置 scheduler 处理 (默认120分钟 = 2小时)
+
+services:
+  looki-wall:
+    build: ..
+    container_name: looki-wall
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATA_MODE=real
+      - FETCH_INTERVAL_MIN=${FETCH_INTERVAL_MIN:-120}
+      # ─── ChromeDriver ───
+      - CHROMEDRIVER_URL=${CHROMEDRIVER_URL:-http://127.0.0.1:9515}
+      - CHROME_HEADLESS=${CHROME_HEADLESS:-true}
+      - CHROME_USER_DATA_DIR=${CHROME_USER_DATA_DIR:-./data/browser/profile}
+      - CHROME_BINARY_PATH=${CHROME_BINARY_PATH:-}
+      - BROWSER_PAGE_TIMEOUT_MS=${BROWSER_PAGE_TIMEOUT_MS:-30000}
+      # ─── LLM ───
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - QWEN_MODEL=${QWEN_MODEL:-qwen-turbo}
+      # ─── YouTube (API) ───
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY:-}
+      # ─── Discord (API) ───
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID:-}
+      - DISCORD_CHANNEL_IDS=${DISCORD_CHANNEL_IDS:-}
+      - DISCORD_MAX_MESSAGES=${DISCORD_MAX_MESSAGES:-800}
+      - DISCORD_INCLUDE_THREADS=${DISCORD_INCLUDE_THREADS:-true}
+      - DISCORD_KEYWORD_FILTER=${DISCORD_KEYWORD_FILTER:-false}
+      - DISCORD_MAX_THREADS_PER_CHANNEL=${DISCORD_MAX_THREADS_PER_CHANNEL:-100}
+      - DISCORD_MAX_THREAD_MESSAGES=${DISCORD_MAX_THREAD_MESSAGES:-200}
+      # ─── X.com / Twitter (API) ───
+      - X_BEARER_TOKEN=${X_BEARER_TOKEN:-}
+      - X_SEARCH_QUERY=${X_SEARCH_QUERY:-}
+      - X_MAX_TWEETS=${X_MAX_TWEETS:-200}
+      # ─── JD.com (ChromeDriver browser) ───
+      - JD_PRODUCT_IDS=${JD_PRODUCT_IDS:-}
+      - JD_MAX_REVIEWS=${JD_MAX_REVIEWS:-300}
+      - JD_MODE=${JD_MODE:-browser}
+      # ─── Tmall (ChromeDriver browser) ───
+      - TMALL_PRODUCT_IDS=${TMALL_PRODUCT_IDS:-}
+      - TMALL_SKU_IDS=${TMALL_SKU_IDS:-}
+      - TMALL_MODE=${TMALL_MODE:-browser}
+      - TMALL_MAX_REVIEWS=${TMALL_MAX_REVIEWS:-300}
+      # ─── Amazon (scraper + optional browser) ───
+      - AMAZON_ASINS=${AMAZON_ASINS:-}
+      - AMAZON_MODE=${AMAZON_MODE:-auto}
+      - AMAZON_MAX_REVIEWS=${AMAZON_MAX_REVIEWS:-50}
+      # ─── Xiaohongshu (ChromeDriver browser) ───
+      - XHS_ENABLED=${XHS_ENABLED:-true}
+      - XHS_MODE=${XHS_MODE:-browser}
+      - XHS_MAX_POSTS=${XHS_MAX_POSTS:-20}
+    volumes:
+      - looki-cache:/app/data/cache
+      - looki-browser:/app/data/browser
+    network_mode: host
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/wall-data"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  looki-cache:
+    driver: local
+  looki-browser:
+    driver: local
